@@ -43,7 +43,7 @@ class QuizViewController: UIViewController {
 
             // add sub splitView for padding purposes
             SplitView(superSplitView: splitView, valueHandler: { (parentRect) -> SplitViewLayoutInstruction in
-                return SplitViewLayoutInstruction(value: 150, layoutType: .fixed)
+                return SplitViewLayoutInstruction(layoutType: .fixed, value: 150)
             }) { (splitViewLabel) in
                 
                 // add padding to the left of question label
