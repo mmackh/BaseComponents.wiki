@@ -42,7 +42,7 @@ class QuizViewController: UIViewController {
             splitView.insertSafeAreaInsetsPadding(form: splitView, paddingDirection: .top)
 
             // add sub splitView for padding purposes
-            SplitView(superview: splitView, valueHandler: { (parentRect) -> SplitViewLayoutInstruction in
+            SplitView(superSplitView: splitView, valueHandler: { (parentRect) -> SplitViewLayoutInstruction in
                 return SplitViewLayoutInstruction(value: 150, layoutType: .fixed)
             }) { (splitViewLabel) in
                 
