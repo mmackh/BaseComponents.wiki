@@ -3,7 +3,7 @@ Let's start with an annotated example of how to create a quiz UI, displaying a q
 ```
 //
 //  QuizViewController.swift
-//  PCSplitView
+//  BaseComponents Playground
 //
 //  Created by mmackh on 28.12.19.
 //  Copyright © 2019 proconsult.at gmbh. All rights reserved.
@@ -44,7 +44,7 @@ class QuizViewController: UIViewController {
             // add question label with automatic sizing, depending on content, to splitView
             let questionLabel = UILabel("")
                 .align(.center)
-                .size(.largeTitle)
+                .size(.title1, [.italic, .bold])
             splitView.addSubview(questionLabel, layoutType: .automatic, edgeInsets: UIEdgeInsets(top: 20, left: 40, bottom: 20, right: 40))
             self.questionLabel = questionLabel
             
