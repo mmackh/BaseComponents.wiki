@@ -42,17 +42,15 @@ class QuizViewController: UIViewController {
             splitView.insertSafeAreaInsetsPadding(form: splitView, paddingDirection: .top)
             
             // add question label with automatic sizing, depending on content, to splitView
-            let questionLabel = UILabel()
-            questionLabel.textAlignment = .center
-            questionLabel.numberOfLines = 0
-            questionLabel.font = .boldSystemFont(ofSize: 24)
+            let questionLabel = UILabel("")
+                .align(.center)
+                .size(.largeTitle)
             splitView.addSubview(questionLabel, layoutType: .automatic, edgeInsets: UIEdgeInsets(top: 20, left: 40, bottom: 20, right: 40))
             self.questionLabel = questionLabel
             
             // add 2 buttons for selecting the answer, each with 50% of the remaining hight of the splitView
             let answerA = UIButton()
-            answerA.backgroundColor = UIColor.blue.withAlphaComponent(0.1)
-            answerA.titleLabel?.font = .systemFont(ofSize: 20)
+            answerA.titleLabel?.size(.title2)
             answerA.addAction(for: .touchUpInside) { (control) in
                 self.selectAnswer(button: control as? UIButton)
             }
@@ -60,7 +58,7 @@ class QuizViewController: UIViewController {
             self.answerA = answerA
             
             let answerB = UIButton()
-            answerB.titleLabel?.font = .systemFont(ofSize: 20)
+            answerB.titleLabel?.size(.title2)
             answerB.addAction(for: .touchUpInside) { (control) in
                 self.selectAnswer(button: control as? UIButton)
             }
