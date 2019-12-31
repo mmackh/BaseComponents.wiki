@@ -17,9 +17,25 @@ class QuizViewController: UIViewController {
 
     // Variables for the UI components
     var splitView: SplitView?
-    var questionLabel: UILabel?
-    var answerA: UIButton?
-    var answerB: UIButton?
+    lazy var questionLabel: UILabel = {
+        return UILabel("")
+        .align(.center)
+        .size(.title1, [.italic, .bold])
+    }()
+    lazy var answerA: UIButton = {
+        return UIButton()
+        .size(.title2)
+        .addAction(for: .touchUpInside) { (control) in
+            self.selectAnswer(button: control as? UIButton)
+        }
+    }()
+    lazy var answerB: UIButton = {
+        return UIButton()
+        .size(.title2)
+        .addAction(for: .touchUpInside) { (control) in
+            self.selectAnswer(button: control as? UIButton)
+        }
+    }()
     
     // State
     var selectedAnswerButton: UIButton?
@@ -30,49 +46,30 @@ class QuizViewController: UIViewController {
         
         title = "Quiz Time!"
         view.backgroundColor = .white
-        
 
         // Initiate root splitView - added unowed self to prevent retain cycles
         splitView = SplitView(superview: self.view) { [unowned self] (splitView) in
-
-            // ensure that the splitView lays the components out in a vertical fashion
-            splitView.direction = .vertical
             
             // add top padding to account for navigation bar
             splitView.insertSafeAreaInsetsPadding(form: splitView, paddingDirection: .top)
             
-            // add question label with automatic sizing, depending on content, to splitView
-            let questionLabel = UILabel("")
-                .align(.center)
-                .size(.title1, [.italic, .bold])
-            splitView.addSubview(questionLabel, layoutType: .automatic, edgeInsets: UIEdgeInsets(top: 20, left: 40, bottom: 20, right: 40))
-            self.questionLabel = questionLabel
+            // add question label with automatic sizing, depending on content, to splitView. added padding around the label for readability
+            splitView.addSubview(self.questionLabel, layoutType: .automatic, edgeInsets: UIEdgeInsets(top: 20, left: 40, bottom: 20, right: 40))
             
-            // add 2 buttons for selecting the answer, each with 50% of the remaining hight of the splitView
-            let answerA = UIButton()
-            answerA.titleLabel?.size(.title2)
-            answerA.addAction(for: .touchUpInside) { (control) in
-                self.selectAnswer(button: control as? UIButton)
-            }
-            splitView.addSubview(answerA, layoutType: .percentage, value: 50)
-            self.answerA = answerA
-            
-            let answerB = UIButton()
-            answerB.titleLabel?.size(.title2)
-            answerB.addAction(for: .touchUpInside) { (control) in
-                self.selectAnswer(button: control as? UIButton)
-            }
-            splitView.addSubview(answerB, layoutType: .percentage, value: 50)
-            self.answerB = answerB
+            // add 2 buttons for selecting the answer, each with 50% of the remaining height of the splitView
+            splitView.addSubview(self.answerA, layoutType: .percentage, value: 50)
+            splitView.addSubview(self.answerB, layoutType: .percentage, value: 50)
             
             // add a submit button for checking the answer, height should be 54px
             let submitButton = UIButton(type: .system)
-            submitButton.titleLabel?.font = .boldSystemFont(ofSize: 18)
-            submitButton.setTitle("Submit Answer", for: .normal)
-            submitButton.addAction(for: .touchUpInside) { (control) in
-                self.submitAnswer()
-            }
-            splitView.addSubview(submitButton, layoutType: .fixed, value: 54)
+                .size(.title3, .bold)
+                .text("Submit Answer")
+                .text("Are you sure?", .highlighted)
+                .color(.background, .gray, .highlighted)
+                .addAction(for: .touchUpInside) { (control) in
+                    self.submitAnswer()
+                }
+            splitView.addSubview(submitButton, layoutType: .automatic, edgeInsets: UIEdgeInsets(top: 10, left: 0, bottom: 10, right: 0))
             
             // add bottom padding to account for the home indicator, if present (this padding will default to 0 on iPhones/iPads with a home button)
             splitView.insertSafeAreaInsetsPadding(form: splitView, paddingDirection: .bottom)
@@ -81,15 +78,39 @@ class QuizViewController: UIViewController {
         nextQuestion()
     }
     
+    var currentQuestionIdx: Int = -1
+    let questions = [["que":"During good weather, the sky is usually...","a":"Blue","b":"Green","ans":"a"],
+                     ["que":"Where is the city of Salzburg located?","a":"Austria","b":"Germany","ans":"a"],
+                     ["que":"What UI framework is used to develop iOS apps nativly?","a":"CocoaTouch","b":"UIKit","ans":"b"],
+                     ["que":"When it rains it ...","a":"pours","b":"waters the plants","ans":"b"]]
+    
+    func nextQuestion() {
+        currentQuestionIdx += 1
+        if (currentQuestionIdx > questions.count - 1) {
+            currentQuestionIdx = 0
+        }
+        
+        let question = questions[currentQuestionIdx]
+        questionLabel.text(question["que"])
+        answerA.text(question["a"])
+        answerB.text(question["b"])
+        currentQuestion = question
+        
+        UIView.animate(withDuration: 0.3) {
+            self.splitView?.invalidateLayout()
+            self.selectAnswer(button: nil)
+        }
+    }
+    
     func selectAnswer(button: UIButton?) {
-        answerA?.backgroundColor = UIColor.blue.withAlphaComponent(0.1)
-        answerA?.setTitleColor(.black, for: .normal)
+        answerA.color(.background, UIColor.blue.withAlphaComponent(0.1))
+            .color(.text, .black)
         
-        answerB?.backgroundColor = UIColor.purple.withAlphaComponent(0.1)
-        answerB?.setTitleColor(.black, for: .normal)
+        answerB.color(.background, UIColor.purple.withAlphaComponent(0.1))
+            .color(.text, .black)
         
-        button?.backgroundColor = button?.backgroundColor?.withAlphaComponent(1)
-        button?.setTitleColor(.white, for: .normal)
+        button?.color(.background, button?.backgroundColor?.withAlphaComponent(1))
+            .color(.text, .white)
         selectedAnswerButton = button
     }
     
@@ -107,30 +128,6 @@ class QuizViewController: UIViewController {
         }))
         self.present(alertController, animated: true, completion: nil)
         
-    }
-    
-    var currentQuestionIdx: Int = -1
-    let questions = [["que":"During good weather, the sky is usually...","a":"Blue","b":"Green","ans":"a"],
-                     ["que":"Where is the city of Salzburg located?","a":"Austria","b":"Germany","ans":"a"],
-                     ["que":"What UI framework is used to develop iOS apps nativly?","a":"CocoaTouch","b":"UIKit","ans":"b"],
-                     ["que":"When it rains it ...","a":"pours","b":"waters the plants","ans":"b"]]
-    
-    func nextQuestion() {
-        currentQuestionIdx += 1
-        if (currentQuestionIdx > questions.count - 1) {
-            currentQuestionIdx = 0
-        }
-        
-        let question = questions[currentQuestionIdx]
-        questionLabel?.text = question["que"]
-        answerA?.setTitle(question["a"], for: .normal)
-        answerB?.setTitle(question["b"], for: .normal)
-        currentQuestion = question
-        
-        UIView.animate(withDuration: 0.3) {
-            self.splitView?.invalidateLayout()
-            self.selectAnswer(button: nil)
-        }
     }
 }
 ```
