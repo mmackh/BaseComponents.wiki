@@ -40,26 +40,14 @@ class QuizViewController: UIViewController {
             
             // add top padding to account for navigation bar
             splitView.insertSafeAreaInsetsPadding(form: splitView, paddingDirection: .top)
-
-            // add sub splitView for padding purposes
-            SplitView(superSplitView: splitView, valueHandler: { (parentRect) -> SplitViewLayoutInstruction in
-                return SplitViewLayoutInstruction(layoutType: .fixed, value: 150)
-            }) { (splitViewLabel) in
-                
-                // add padding to the left of question label
-                splitViewLabel.addSubview(UIView(), layoutType: .fixed, value: 25)
-                
-                // add question label with automatic sizing, depending on content, to splitView
-                let questionLabel = UILabel()
-                questionLabel.textAlignment = .center
-                questionLabel.numberOfLines = 0
-                questionLabel.font = .boldSystemFont(ofSize: 24)
-                splitViewLabel.addSubview(questionLabel, layoutType: .equal)
-                self.questionLabel = questionLabel
-                
-                // add padding to the right of question label
-                splitViewLabel.addSubview(UIView(), layoutType: .fixed, value: 25)
-            }
+            
+            // add question label with automatic sizing, depending on content, to splitView
+            let questionLabel = UILabel()
+            questionLabel.textAlignment = .center
+            questionLabel.numberOfLines = 0
+            questionLabel.font = .boldSystemFont(ofSize: 24)
+            splitView.addSubview(questionLabel, layoutType: .automatic, edgeInsets: UIEdgeInsets(top: 20, left: 40, bottom: 20, right: 40))
+            self.questionLabel = questionLabel
             
             // add 2 buttons for selecting the answer, each with 50% of the remaining hight of the splitView
             let answerA = UIButton()
