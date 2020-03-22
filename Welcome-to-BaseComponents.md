@@ -1,1 +1,0 @@
-On the right hand sidebar, you'll find several code samples to get you started.
