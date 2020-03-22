@@ -17,23 +17,23 @@ class QuizViewController: UIViewController {
 
     // Variables for the UI components
     var splitView: SplitView?
-    lazy var questionLabel: UILabel = {
-        return UILabel("")
+    lazy var questionLabel: PerformLabel = {
+        return PerformLabel("")
         .align(.center)
         .size(.title1, [.italic, .bold])
     }()
     lazy var answerA: UIButton = {
         return UIButton()
         .size(.title2)
-        .addAction(for: .touchUpInside) { (control) in
-            self.selectAnswer(button: control as? UIButton)
+        .addAction(for: .touchUpInside) { (button) in
+            self.selectAnswer(button: button)
         }
     }()
     lazy var answerB: UIButton = {
         return UIButton()
         .size(.title2)
-        .addAction(for: .touchUpInside) { (control) in
-            self.selectAnswer(button: control as? UIButton)
+        .addAction(for: .touchUpInside) { (button) in
+            self.selectAnswer(button: button)
         }
     }()
     
