@@ -46,7 +46,7 @@ class DirectoryRender: UIView {
         
         super.init(frame: .zero)
         
-        SplitView(superview: self) { (splitView) in
+        self.addSplitView { (splitView) in
             splitView.direction = .horizontal
             
             splitView.addSubview(render, layoutType: .equal)
@@ -113,13 +113,13 @@ class FileBrowserViewController: UIViewController, QLPreviewControllerDataSource
 
         view.color(.background, .white)
         
-        SplitView(superview: view, configurationHandler: { [unowned self] (splitView) in
+        view.addSplitView { [unowned self] (splitView) in
             self.scrollingView = ScrollingView(frame: .zero)
             self.scrollingView?.direction = .horizontal
             self.scrollingView?.alwaysBounceHorizontal = true
             self.scrollingView?.contentInsetAdjustmentBehavior = .never
             splitView.addSubview(self.scrollingView!, layoutType: .percentage, value: 100)
-        })
+        }
         
         showDirectory(Directory(searchPathDirectory: .documentDirectory))
     }
