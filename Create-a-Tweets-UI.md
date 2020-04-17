@@ -24,7 +24,7 @@ class TweetCell: UITableViewCell {
         
         separatorInset = .init(top: 0, left: imageWidth, bottom: 0, right: 0)
         
-        self.scrollingView = ScrollingView(superview: contentView) { [weak self] (scrollingView) in
+        self.scrollingView = contentView.addScrollingView(configurationHandler: { [weak self] (scrollingView) in
             
             scrollingView.addSubview(UIView(), layoutType: .fixed, value: 10)
             
@@ -94,7 +94,7 @@ class TweetCell: UITableViewCell {
             }) { (parentRect) -> ScrollingSplitViewLayoutInstruction in
                 return .init(fixedLayoutTypeValue: 44)
             }
-        }
+        })
         
         let thumbnailView = UIImageView()
         thumbnailView.frame = .init(x: 10, y: 10, width: 60, height: 60)
@@ -102,6 +102,8 @@ class TweetCell: UITableViewCell {
         thumbnailView.clipsToBounds = true
         thumbnailView.layer.cornerRadius = 30
         contentView.addSubview(thumbnailView)
+        
+        //self.accessoryType = .disclosureIndicator
     }
     
     override func bindObject(_ obj: AnyObject) {
@@ -159,7 +161,7 @@ class TweetViewController: UIViewController {
         
         view.color(.background, .white)
         
-        SplitView(superview: view) { [unowned self] (splitView) in
+        view.addSplitView(configurationHandler: { [unowned self] (splitView) in
             splitView.direction = .horizontal
             
             splitView.insertSafeAreaInsetsPadding(form: self.view, paddingDirection: .left)
@@ -170,7 +172,7 @@ class TweetViewController: UIViewController {
             
             splitView.insertSafeAreaInsetsPadding(form: self.view, paddingDirection: .right)
             
-        }
+        })
         
         DispatchQueue.global(qos: .userInteractive).async {
             
