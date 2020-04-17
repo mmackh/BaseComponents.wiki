@@ -48,7 +48,7 @@ class QuizViewController: UIViewController {
         view.backgroundColor = .white
 
         // Initiate root splitView - added unowed self to prevent retain cycles
-        splitView = SplitView(superview: self.view) { [unowned self] (splitView) in
+        splitView = view.addSplitView(configurationHandler: { [unowned self] (splitView) in
             
             // add top padding to account for navigation bar
             splitView.insertSafeAreaInsetsPadding(form: splitView, paddingDirection: .top)
@@ -74,7 +74,7 @@ class QuizViewController: UIViewController {
             // add bottom padding to account for the home indicator, if present (this padding will default to 0 on iPhones/iPads with a home button)
             splitView.insertSafeAreaInsetsPadding(form: splitView, paddingDirection: .bottom)
             
-        }
+        })
         nextQuestion()
     }
     
