@@ -50,9 +50,9 @@ class MusicPlayerView: UIView {
                 let container = UIView()
                 musicPlayerSplitView.addSubview(container, layoutType: .percentage, value: 100)
                 container.addConditionalLayoutView { [unowned self] (conditionalLayoutView) in
-                    
+                                        
                     // Compact Layout
-                    conditionalLayoutView.addSubviews { (targetView) in
+                    conditionalLayoutView.addSubviews({ (targetView) in
                         targetView.didLayoutSubviews {
                             self.currentTrackTitle
                                 .size(.body, .bold)
@@ -88,13 +88,11 @@ class MusicPlayerView: UIView {
                         targetView.addSubview(toggleStateButton, layoutType: .automatic, value: 0)
                         
                         targetView.addPadding(15)
-                        
-                    } conditionHandler: { (traitCollection) -> Bool in
+                    }) { (traitCollection) -> Bool in
                         return self.currentState == .compact
                     }
-
-                    // Expanded Layout Portrait
-                    conditionalLayoutView.addSubviews { (targetView) in
+                    
+                    conditionalLayoutView.addSubviews({ (targetView) in
                         targetView.didLayoutSubviews {
                             self.currentTrackTitle
                                 .size(.title3, .bold)
@@ -113,18 +111,17 @@ class MusicPlayerView: UIView {
                         
                         targetView.addPadding(10)
                         
-                        targetView.addSplitView { (splitView) in
+                        targetView.addSplitView(configurationHandler: { (splitView) in
                             splitView.direction = .horizontal
                             
                             splitView.addPadding(layoutType: .equal)
                             splitView.addSubview(currentTrackTitle, layoutType: .automatic)
                             splitView.addPadding(layoutType: .equal)
-                        } valueHandler: { (parentRect) -> SplitViewLayoutInstruction in
+                        }) { (parentRect) -> SplitViewLayoutInstruction in
                             .init(layoutType: .fixed, value: 40)
                         }
-
                         
-                        targetView.addSplitView { (splitView) in
+                        targetView.addSplitView(configurationHandler: {  (splitView) in
                             splitView.direction = .horizontal
                             
                             splitView.addPadding(layoutType: .percentage, value: 50)
@@ -135,18 +132,18 @@ class MusicPlayerView: UIView {
                             
                             splitView.addPadding(layoutType: .percentage, value: 50)
                             
-                        } valueHandler: { (parentRect) -> SplitViewLayoutInstruction in
+                        }) { (parentRect) -> SplitViewLayoutInstruction in
                             return .init(layoutType: .fixed, value: 100)
                         }
 
                         
                         targetView.addPadding(15)
-                    } conditionHandler: { (traitCollection) -> Bool in
+                    }) { (traitCollection) -> Bool in
                         return self.currentState == .expanded && self.bounds.height > self.bounds.width
                     }
                     
                     // Expanded Layout Landscape
-                    conditionalLayoutView.addSubviews { (targetView) in
+                    conditionalLayoutView.addSubviews( { (targetView) in
                         targetView.didLayoutSubviews {
                             self.currentTrackTitle
                                 .size(.title3, .bold)
@@ -161,26 +158,26 @@ class MusicPlayerView: UIView {
                         
                         targetView.addPadding(15)
                         
-                        targetView.addSplitView { (splitView) in
+                        targetView.addSplitView(configurationHandler: { (splitView) in
                             splitView.direction = .horizontal
                             
                             splitView.addSubview(albumImageView, layoutType: .percentage, value: 50)
                             
                             splitView.addPadding(10)
                             
-                            splitView.addSplitView { (splitView) in
-                                splitView.addSplitView { (splitView) in
+                            splitView.addSplitView(configurationHandler: { (splitView) in
+                                splitView.addSplitView(configurationHandler: { (splitView) in
                                     splitView.direction = .horizontal
                                     
                                     splitView.addPadding(layoutType: .equal)
                                     splitView.addSubview(currentTrackTitle, layoutType: .automatic)
                                     splitView.addPadding(layoutType: .equal)
-                                } valueHandler: { (parentRect) -> SplitViewLayoutInstruction in
+                                }) { (parentRect) -> SplitViewLayoutInstruction in
                                     .init(layoutType: .fixed, value: 40)
                                 }
 
                                 
-                                splitView.addSplitView { (splitView) in
+                                splitView.addSplitView(configurationHandler: { (splitView) in
                                     splitView.direction = .horizontal
                                     
                                     splitView.addPadding(layoutType: .percentage, value: 50)
@@ -191,20 +188,20 @@ class MusicPlayerView: UIView {
                                     
                                     splitView.addPadding(layoutType: .percentage, value: 50)
                                     
-                                } valueHandler: { (parentRect) -> SplitViewLayoutInstruction in
+                                }) { (parentRect) -> SplitViewLayoutInstruction in
                                     return .init(layoutType: .fixed, value: 100)
                                 }
-                            } valueHandler: { (parentRect) -> SplitViewLayoutInstruction in
+                            }) { (parentRect) -> SplitViewLayoutInstruction in
                                 .init(layoutType: .percentage, value: 50)
                             }
 
                             
-                        } valueHandler: { (parentRect) -> SplitViewLayoutInstruction in
+                        }) { (parentRect) -> SplitViewLayoutInstruction in
                             .init(layoutType: .percentage, value: 100)
                         }
                         
                         targetView.addPadding(15)
-                    } conditionHandler: { (traitCollection) -> Bool in
+                    }) { (traitCollection) -> Bool in
                         return self.currentState == .expanded && self.bounds.height < self.bounds.width
                     }
                     
@@ -242,12 +239,9 @@ class MusicPlayerView: UIView {
     
     var currentState: State = .compact {
         didSet {
-            UIView.animate(withDuration: 0.7, delay: 0, usingSpringWithDamping: 0.8, initialSpringVelocity: 0.7, options: .allowUserInteraction) {
+            UIView.animate(withDuration: 0.7, delay: 0, usingSpringWithDamping: 0.85, initialSpringVelocity: 0.7, options: .allowUserInteraction, animations: {
                 self.splitView.invalidateLayout()
-            } completion: { (completed) in
-                
-            }
-
+            }, completion: nil)
         }
     }
     
